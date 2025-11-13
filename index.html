@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodMap - Sistem Integrasi Makanan Daerah</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🍽️ FoodMap</h1>
+            <p>Sistem Integrasi Google Maps untuk Menentukan Makanan Daerah di Wilayah Tertentu</p>
+        </header>
+        
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="ui">📱 UI/UX Design</button>
+            <button class="tab-btn" data-tab="architecture">🏗️ Arsitektur Sistem</button>
+            <button class="tab-btn" data-tab="database">💾 Database (ERD)</button>
+            <button class="tab-btn" data-tab="api">🔌 API Schema</button>
+        </div>
+        
+        <!-- Tab 1: UI/UX Design -->
+        <div id="ui" class="tab-content active">
+            <h2 class="section-title">📱 Desain User Interface</h2>
+            
+            <div class="ui-grid">
+                <!-- Mockup 1: Main Map View -->
+                <div class="mockup">
+                    <h3>🗺️ Tampilan Utama Peta</h3>
+                    <div class="mockup-content">
+                        <div class="map-mockup">
+                            <div class="map-marker marker-1">🍜</div>
+                            <div class="map-marker marker-2">🍲</div>
+                            <div class="map-marker marker-3">🥘</div>
+                        </div>
+                        <p style="margin-top: 15px; color: #666; font-size: 0.9em; line-height: 1.6;">
+                            Tampilan interaktif Google Maps dengan marker dinamis untuk setiap lokasi makanan daerah. Pengguna dapat melihat semua tempat makan dalam satu pandangan dan melakukan pencarian real-time berdasarkan lokasi atau kategori makanan.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Mockup 2: Food Detail Page -->
+                <div class="mockup">
+                    <h3>📋 Halaman Detail Makanan</h3>
+                    <div class="mockup-content">
+                        <div class="food-detail">
+                            <div class="food-header">
+                                <div class="food-image">🍜</div>
+                                <div class="food-info">
+                                    <h4>Soto Ayam Yogya</h4>
+                                    <div class="rating">⭐⭐⭐⭐⭐ (4.8)</div>
+                                    <div class="location">📍 Jl. Malioboro, Yogyakarta</div>
+                                </div>
+                            </div>
+                            <div class="food-desc">
+                                <p><strong>Deskripsi:</strong> Soto tradisional dengan bumbu khas Yogya yang lezat dan gurih.</p>
+                                <p><strong>Jam Operasional:</strong> 10:00 - 22:00</p>
+                                <p><strong>Kontak:</strong> (0274) 123-4567</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mockup 3: Admin Form -->
+                <div class="mockup">
+                    <h3>⚙️ Form Admin (Tambah Data)</h3>
+                    <div class="mockup-content">
+                        <form onsubmit="handleFormSubmit(event)">
+                            <div class="form-group">
+                                <label>Nama Makanan *</label>
+                                <input type="text" placeholder="Contoh: Soto Ayam Yogya" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Deskripsi *</label>
+                                <textarea placeholder="Deskripsi detail makanan..." required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Rating (1-5) *</label>
+                                    <input type="number" min="1" max="5" step="0.1" placeholder="4.8" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Kategori *</label>
+                                    <select required>
+                                        <option value="">-- Pilih Kategori --</option>
+                                        <option value="makanan-berat">Makanan Berat</option>
+                                        <option value="jajanan">Jajanan</option>
+                                        <option value="minuman">Minuman</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="submit" class="btn-submit">💾 Simpan</button>
+                                <button type="reset" class="btn-cancel">❌ Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Mockup 4: Edit Form -->
+                <div class="mockup">
+                    <h3>✏️ Form Admin (Edit Data)</h3>
+                    <div class="mockup-content">
+                        <form onsubmit="handleFormSubmit(event)">
+                            <div class="form-group">
+                                <label>Jam Buka *</label>
+                                <input type="time" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Jam Tutup *</label>
+                                <input type="time" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nomor Telepon *</label>
+                                <input type="tel" placeholder="(0274) 123-4567" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Alamat Lengkap *</label>
+                                <textarea placeholder="Jl. Malioboro No. 123..." required></textarea>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="submit" class="btn-submit">✅ Update</button>
+                                <button type="reset" class="btn-cancel">🔄 Clear</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab 2: Architecture -->
+        <div id="architecture" class="tab-content">
+            <h2 class="section-title">🏗️ Arsitektur Sistem</h2>
+            
+            <div class="architecture">
+                <div class="arch-box">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🖥️</div>
+                    Client<br/>(Browser)
+                </div>
+                <div class="arch-arrow">⟷</div>
+                <div class="arch-box">
+                    <div style="font-size: 2em; margin-bottom: 10px;">⚙️</div>
+                    Server<br/>(Backend)
+                </div>
+                <div class="arch-arrow">⟷</div>
+                <div class="arch-box">
+                    <div style="font-size: 2em; margin-bottom: 10px;">💾</div>
+                    Database<br/>(Storage)
+                </div>
+            </div>
+            
+            <div class="arch-desc">
+                <strong>Alur Sistem:</strong><br/>
+                1. Client mengirim request melalui browser<br/>
+                2. Server menerima dan memproses data dari database<br/>
+                3. Hasil ditampilkan di peta dengan marker interaktif<br/>
+                4. User dapat filter berdasarkan wilayah, kategori, dan rating
+            </div>
+            
+            <h3 style="color: #667eea; margin-top: 40px; margin-bottom: 20px; font-size: 1.3em;">📊 Komponen Sistem</h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px;">
+                    <h4 style="margin-bottom: 10px;">Frontend</h4>
+                    <ul style="list-style: none;">
+                        <li>✓ HTML5 & CSS3</li>
+                        <li>✓ JavaScript ES6+</li>
+                        <li>✓ Google Maps API</li>
+                        <li>✓ Bootstrap/Tailwind</li>
+                    </ul>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px;">
+                    <h4 style="margin-bottom: 10px;">Backend</h4>
+                    <ul style="list-style: none;">
+                        <li>✓ PHP/Node.js</li>
+                        <li>✓ REST API</li>
+                        <li>✓ Authentication</li>
+                        <li>✓ Data Validation</li>
+                    </ul>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px;">
+                    <h4 style="margin-bottom: 10px;">Database</h4>
+                    <ul style="list-style: none;">
+                        <li>✓ MySQL</li>
+                        <li>✓ Data Persistence</li>
+                        <li>✓ Indexing</li>
+                        <li>✓ Backup</li>
+                    </ul>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px;">
+                    <h4 style="margin-bottom: 10px;">Deployment</h4>
+                    <ul style="list-style: none;">
+                        <li>✓ Web Server</li>
+                        <li>✓ CDN</li>
+                        <li>✓ Security (HTTPS)</li>
+                        <li>✓ Monitoring</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab 3: Database ERD -->
+        <div id="database" class="tab-content">
+            <h2 class="section-title">💾 Entity Relationship Diagram (ERD)</h2>
+            
+            <div class="erd-grid">
+                <!-- tb_makanan -->
+                <div class="erd-section">
+                    <div class="table-name">📊 tb_makanan</div>
+                    <div class="table-fields">
+                        <div class="field">
+                            <span class="field-name">id_makanan</span>
+                            <span class="field-type">INT (PK)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">nama</span>
+                            <span class="field-type">VARCHAR(255)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">deskripsi</span>
+                            <span class="field-type">TEXT</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">kategori</span>
+                            <span class="field-type">VARCHAR(100)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">foto_url</span>
+                            <span class="field-type">VARCHAR(500)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">id_lokasi</span>
+                            <span class="field-type">INT (FK)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- tb_lokasi -->
+                <div class="erd-section">
+                    <div class="table-name">📍 tb_lokasi</div>
+                    <div class="table-fields">
+                        <div class="field">
+                            <span class="field-name">id_lokasi</span>
+                            <span class="field-type">INT (PK)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">latitude</span>
+                            <span class="field-type">DECIMAL(10,8)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">longitude</span>
+                            <span class="field-type">DECIMAL(10,8)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">alamat</span>
+                            <span class="field-type">TEXT</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">wilayah</span>
+                            <span class="field-type">VARCHAR(100)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- tb_rating -->
+                <div class="erd-section">
+                    <div class="table-name">⭐ tb_rating</div>
+                    <div class="table-fields">
+                        <div class="field">
+                            <span class="field-name">id_rating</span>
+                            <span class="field-type">INT (PK)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">id_makanan</span>
+                            <span class="field-type">INT (FK)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">nilai</span>
+                            <span class="field-type">DECIMAL(3,1)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">jumlah_review</span>
+                            <span class="field-type">INT</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">tanggal_update</span>
+                            <span class="field-type">TIMESTAMP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- tb_admin -->
+                <div class="erd-section">
+                    <div class="table-name">🔐 tb_admin</div>
+                    <div class="table-fields">
+                        <div class="field">
+                            <span class="field-name">id_admin</span>
+                            <span class="field-type">INT (PK)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">username</span>
+                            <span class="field-type">VARCHAR(100)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">password</span>
+                            <span class="field-type">VARCHAR(255)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">email</span>
+                            <span class="field-type">VARCHAR(100)</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-name">role</span>
+                            <span class="field-type">ENUM (admin, user)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: #f0e6ff; padding: 20px; border-radius: 10px; margin-top: 20px; border-left: 4px solid #764ba2;">
+                <h3 style="color: #764ba2; margin-bottom: 10px;">📝 Relasi Tabel</h3>
+                <p><strong>tb_makanan → tb_lokasi:</strong> Satu lokasi dapat memiliki banyak makanan (One-to-Many)</p>
+                <p style="margin-top: 8px;"><strong>tb_makanan → tb_rating:</strong> Satu makanan memiliki satu rating (One-to-One)</p>
+                <p style="margin-top: 8px;"><strong>tb_admin:</strong> Mengelola dan memberi otorisasi data di semua tabel</p>
+            </div>
+        </div>
+        
+        <!-- Tab 4: API Schema -->
+        <div id="api" class="tab-content">
+            <h2 class="section-title">🔌 API Schema</h2>
+            
+            <h3 style="color: #667eea; margin: 30px 0 20px 0; font-size: 1.2em;">Endpoint GET - Mengambil Data</h3>
+            <div class="api-grid">
+                <div class="api-endpoint get">
+                    <span class="api-method">GET</span>/api/makanan
+                </div>
+                <div class="api-endpoint get">
+                    <span class="api-method">GET</span>/api/makanan/[id]
+                </div>
+                <div class="api-endpoint get">
+                    <span class="api-method">GET</span>/api/makanan/wilayah/[region]
+                </div>
+                <div class="api-endpoint get">
+                    <span class="api-method">GET</span>/api/makanan/kategori/[cat]
+                </div>
+            </div>
+            
+            <h3 style="color: #667eea; margin: 30px 0 20px 0; font-size: 1.2em;">Endpoint POST - Menambah Data</h3>
+            <div class="api-grid">
+                <div class="api-endpoint post">
+                    <span class="api-method">POST</span>/api/makanan
+                </div>
+                <div class="api-endpoint post">
+                    <span class="api-method">POST</span>/api/auth/login
+                </div>
+                <div class="api-endpoint post">
+                    <span class="api-method">POST</span>/api/rating
+                </div>
+                <div class="api-endpoint post">
+                    <span class="api-method">POST</span>/api/search
+                </div>
+            </div>
+            
+            <h3 style="color: #667eea; margin: 30px 0 20px 0; font-size: 1.2em;">Endpoint PUT - Mengubah Data</h3>
+            <div class="api-grid">
+                <div class="api-endpoint put">
+                    <span class="api-method">PUT</span>/api/makanan/[id]
+                </div>
+                <div class="api-endpoint put">
+                    <span class="api-method">PUT</span>/api/rating/[id]
+                </div>
+            </div>
+            
+            <h3 style="color: #667eea; margin: 30px 0 20px 0; font-size: 1.2em;">Endpoint DELETE - Menghapus Data</h3>
+            <div class="api-grid">
+                <div class="api-endpoint delete">
+                    <span class="api-method">DELETE</span>/api/makanan/[id]
+                </div>
+                <div class="api-endpoint delete">
+                    <span class="api-method">DELETE</span>/api/rating/[id]
+                </div>
+            </div>
+            
+            <div class="api-desc">
+                <strong>📋 Format Response JSON:</strong><br/><br/>
+                <code style="background: white; padding: 10px; border-radius: 5px; display: block; margin-top: 10px; font-size: 0.85em; overflow-x: auto;">
+{<br/>
+&nbsp;&nbsp;"status": "success",<br/>
+&nbsp;&nbsp;"code": 200,<br/>
+&nbsp;&nbsp;"data": {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;"id_makanan": 1,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;"nama": "Soto Ayam",<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;"latitude": -7.7956,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;"longitude": 110.3695,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;"rating": 4.8<br/>
+&nbsp;&nbsp;}<br/>
+}
+                </code>
+            </div>
+            
+            <div style="background: #fff3cd; padding: 20px; border-radius: 10px; margin-top: 20px; border-left: 4px solid #ff9800;">
+                <h3 style="color: #ff9800; margin-bottom: 10px;">🔑 Fitur Keamanan API</h3>
+                <ul style="list-style: none; color: #666; line-height: 1.8;">
+                    <li>✓ Authentication (JWT Token)</li>
+                    <li>✓ Authorization (Role-based Access)</li>
+                    <li>✓ Rate Limiting (Mencegah abuse)</li>
+                    <li>✓ Input Validation (Sanitasi data)</li>
+                    <li>✓ HTTPS Encryption (Keamanan data transit)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>📚 <strong>Kelompok 2</strong> </p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+            </p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                📍 Yogyakarta, 2025 | Bimbingan: Bapak Heru Cahya Rustamaji, S.Si., M.T.
+            </p>
+        </footer>
+    </div>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>
